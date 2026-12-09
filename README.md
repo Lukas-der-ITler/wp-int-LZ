@@ -276,3 +276,19 @@ Bei der Erstellung der Docker-Umgebung wurde Microsoft Copilot unterstützend ei
 
 Die wichtigsten Prompts und Ergebnisse sind in KI\_PROMPTS.md dokumentiert.
 
+
+14\. Projektabschluss und Qualitätssicherung
+Das Projekt wurde eigenständig als Einzelarbeit umgesetzt.
+
+Vor der Freigabe wurden folgende Prüfungen durchgeführt:
+
+Docker-Compose-Konfiguration auf Gültigkeit geprüft
+Erfolgreicher Start aller drei Container
+MariaDB-Healthcheck erfolgreich
+WordPress-Installation und Anmeldung getestet
+phpMyAdmin-Anmeldung getestet
+Datenpersistenz durch Neuerstellung der Container überprüft
+Schutz der lokalen Zugangsdaten durch .gitignore kontrolliert
+Die Änderungen wurden auf dem Feature-Branch feature/docker-setup entwickelt.
+
+Die Übernahme in den main-Branch erfolgt über einen Pull-Request mit eigenständiger Prüfung.
