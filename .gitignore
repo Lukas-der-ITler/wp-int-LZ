@@ -1,0 +1,34 @@
+# Lokale Umgebungsvariablen
+.env
+.env.*
+!.env.example
+
+# WordPress Uploads
+wordpress/wp-content/uploads/*
+!wordpress/wp-content/uploads/.gitkeep
+
+# Betriebssystemdateien
+.DS_Store
+Thumbs.db
+
+# Editor-Dateien
+.vscode/
+.idea/
+
+# Logdateien
+*.log
+
+# WordPress Standard-Plugins
+wordpress/wp-content/plugins/akismet/
+wordpress/wp-content/plugins/hello.php
+
+# WordPress Standard-Themes
+wordpress/wp-content/themes/twentytwenty*/
+
+# WordPress Cache und temporäre Dateien
+wordpress/wp-content/cache/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/backup*/
+
+# WordPress Sprachdateien
+wordpress/wp-content/languages/
