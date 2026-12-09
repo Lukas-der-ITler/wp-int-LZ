@@ -292,3 +292,20 @@ Schutz der lokalen Zugangsdaten durch .gitignore kontrolliert
 Die Änderungen wurden auf dem Feature-Branch feature/docker-setup entwickelt.
 
 Die Übernahme in den main-Branch erfolgt über einen Pull-Request mit eigenständiger Prüfung.
+
+15\. Branch-Schutz und Einzelarbeit
+Für den Branch main wurde auf GitHub ein Ruleset mit dem Namen main-branch-protection erstellt.
+
+Folgende Schutzmaßnahmen wurden konfiguriert:
+
+Pull-Request vor dem Merge erforderlich
+Mindestens eine Review-Freigabe vorgesehen
+Löschen des main-Branches eingeschränkt
+Force-Pushes blockiert
+Das Ruleset wurde auf Active gesetzt.
+
+Da das Repository privat ist und der verwendete GitHub-Tarif die Durchsetzung der Rulesets nicht unterstützt, werden die Regeln derzeit nicht technisch erzwungen.
+
+Das Projekt wurde als Einzelarbeit durchgeführt. Daher konnte kein unabhängiger Review durch ein weiteres Teammitglied erfolgen.
+
+Stattdessen wurden die Änderungen eigenständig geprüft und die Funktionstests dokumentiert.
