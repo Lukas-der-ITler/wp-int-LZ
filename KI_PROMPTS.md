@@ -296,3 +296,237 @@ Die vorgeschlagenen Konfigurationen wurden eigenständig umgesetzt und praktisch
 
 Die Verantwortung für die technische Umsetzung und Überprüfung lag beim Projektbearbeiter.
 
+
+
+
+
+Teil 2: Erweiterung um Wiki.js und Grafana
+
+11\. Planung der Erweiterung
+
+Prompt (sinngemäß)
+
+Wie kann die bestehende WordPress-Docker-Umgebung um Wiki.js und Grafana erweitert werden?
+
+
+
+Ergebnis
+
+Die KI unterstützte bei der Erweiterung der bestehenden docker-compose.yml um zwei zusätzliche Services.
+
+
+
+Die bisherigen Container blieben erhalten.
+
+
+
+Wiki.js und Grafana wurden in das bestehende Docker-Compose-Netzwerk integriert.
+
+
+
+12\. Portkonfiguration
+
+Prompt (sinngemäß)
+
+Wie können Wiki.js und Grafana gleichzeitig betrieben werden, obwohl beide intern Port 3000 verwenden?
+
+
+
+Ergebnis
+
+Die KI empfahl unterschiedliche Host-Ports:
+
+
+
+Wiki.js: 8083
+
+Grafana: 8084
+
+Beide Anwendungen verwenden innerhalb ihrer Container weiterhin Port 3000.
+
+
+
+Die Portfreigaben wurden auf 127.0.0.1 beschränkt.
+
+
+
+13\. Datenbankanbindung von Wiki.js
+
+Prompt (sinngemäß)
+
+Kann Wiki.js mit der bestehenden MariaDB verbunden werden, ohne die WordPress-Datenbank zu verändern?
+
+
+
+Ergebnis
+
+Die KI unterstützte bei der Einrichtung einer separaten Datenbank innerhalb des vorhandenen MariaDB-Containers.
+
+
+
+Datenbank: wikidb Benutzer: wikiuser
+
+
+
+Der Benutzer erhielt ausschließlich Berechtigungen für die Datenbank wikidb.
+
+
+
+Die Zugangsdaten wurden in der lokalen .env gespeichert.
+
+
+
+14\. Persistenz von Grafana
+
+Prompt (sinngemäß)
+
+Wie können Grafana-Einstellungen und Dashboards dauerhaft gespeichert werden?
+
+
+
+Ergebnis
+
+Die KI empfahl ein Docker Named Volume:
+
+
+
+grafana\_data
+
+
+
+Dieses wird in den Container eingebunden:
+
+
+
+volumes:
+
+&#x20; - grafana\_data:/var/lib/grafana
+
+Damit bleiben Grafana-Daten beim Neuerstellen des Containers erhalten.
+
+
+
+15\. Fehleranalyse beim Grafana-Image
+
+Problem
+
+Das vorgegebene Image grafana/grafana:10 konnte nicht heruntergeladen werden.
+
+
+
+Prompt (sinngemäß)
+
+Warum kann Docker das Grafana-Image mit dem Tag 10 nicht herunterladen?
+
+
+
+Ergebnis
+
+Die KI identifizierte den nicht verfügbaren Image-Tag als Ursache.
+
+
+
+Als Lösung wurde die konkrete Version grafana/grafana:10.4.19 verwendet.
+
+
+
+Der anschließende Download war erfolgreich.
+
+
+
+16\. Funktionstests
+
+Prompt (sinngemäß)
+
+Wie kann überprüft werden, ob alle fünf Docker-Container ordnungsgemäß funktionieren?
+
+
+
+Ergebnis
+
+Folgende Befehle wurden verwendet:
+
+
+
+docker compose config --quiet
+
+docker compose config --services
+
+docker compose up -d
+
+docker compose ps
+
+Alle fünf Services konnten erfolgreich gestartet werden.
+
+
+
+Die vier Webanwendungen waren gleichzeitig erreichbar.
+
+
+
+Die Anmeldung bei Wiki.js und Grafana funktionierte.
+
+
+
+17\. Log-Analyse
+
+Prompt (sinngemäß)
+
+Wie können die Logs von Wiki.js und Grafana auf Fehler überprüft werden?
+
+
+
+Ergebnis
+
+Die KI empfahl folgende Befehle:
+
+
+
+docker compose logs --tail=30 wiki
+
+docker compose logs --tail=30 grafana
+
+Die Logs wurden überprüft.
+
+
+
+Wiki.js meldete einen laufenden HTTP-Server und einen erfolgreich initialisierten MariaDB-Treiber.
+
+
+
+Grafana meldete einen laufenden HTTP-Server und erfolgreich abgeschlossene Datenbankmigrationen.
+
+
+
+In den geprüften Logauszügen wurden keine kritischen Fehler festgestellt.
+
+
+
+18\. Bewertung der KI-Unterstützung
+
+Die KI unterstützte insbesondere bei:
+
+
+
+Erweiterung der Docker-Compose-Konfiguration
+
+Auswahl der Host-Ports
+
+Einrichtung der Wiki.js-Datenbank
+
+Konfiguration der Datenbankberechtigungen
+
+Einrichtung des Grafana-Volumes
+
+Fehleranalyse beim Grafana-Image
+
+Durchführung der Funktionstests
+
+Auswertung der Container-Logs
+
+Alle vorgeschlagenen Änderungen wurden eigenständig umgesetzt und praktisch überprüft.
+
+
+
+Die Verantwortung für die Umsetzung lag beim Projektbearbeiter.
+

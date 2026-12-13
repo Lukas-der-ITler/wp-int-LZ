@@ -44,5 +44,30 @@ services:
       PMA_HOST: db
       PMA_PORT: 3306
 
+  grafana:
+    image: grafana/grafana:10.4.19
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8084:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+  wiki:
+    image: ghcr.io/requarks/wiki:2
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WIKI_PORT:-8083}:3000"
+    environment:
+      DB_TYPE: mariadb
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: ${WIKI_DB_USER}
+      DB_PASS: ${WIKI_DB_PASSWORD}
+      DB_NAME: ${WIKI_DB_NAME}
+
 volumes:
   db_data:
+  grafana_data:

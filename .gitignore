@@ -32,3 +32,6 @@ wordpress/wp-content/backup*/
 
 # WordPress Sprachdateien
 wordpress/wp-content/languages/
+
+# Lokale Sicherung der Docker-Konfiguration
+docker-compose.yml.backup
