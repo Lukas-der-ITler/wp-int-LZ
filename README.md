@@ -309,3 +309,125 @@ Da das Repository privat ist und der verwendete GitHub-Tarif die Durchsetzung de
 Das Projekt wurde als Einzelarbeit durchgeführt. Daher konnte kein unabhängiger Review durch ein weiteres Teammitglied erfolgen.
 
 Stattdessen wurden die Änderungen eigenständig geprüft und die Funktionstests dokumentiert.
+
+Teil 2: Erweiterung um Wiki.js und Grafana
+16. Projektbeschreibung
+Die bestehende WordPress-Docker-Umgebung wurde um zwei zusätzliche Anwendungen erweitert:
+
+Wiki.js als interne Wissensdatenbank
+Grafana als Monitoring- und Visualisierungsplattform
+Ziel ist es, zusätzliche interne IT-Werkzeuge parallel zur bestehenden WordPress-Entwicklungsumgebung bereitzustellen.
+
+Das Projekt wurde weiterhin als Einzelarbeit durchgeführt.
+
+17. Erweiterte Docker-Architektur
+Die Umgebung besteht nun aus fünf Docker-Services:
+
+Service	Docker-Image	Host-Port
+WordPress	wordpress:6.8.3-php8.3-apache	8082
+MariaDB	mariadb:11.4	Intern
+phpMyAdmin	phpmyadmin:5.2.3	8081
+Wiki.js	ghcr.io/requarks/wiki:2	8083
+Grafana	grafana/grafana:10.4.19	8084
+Alle Container verwenden das gemeinsame Docker-Compose-Netzwerk.
+
+Wiki.js verwendet eine eigene Datenbank namens wikidb innerhalb des bestehenden MariaDB-Containers.
+
+Grafana verwendet eine interne SQLite-Datenbank.
+
+18. Konfiguration
+Wiki.js
+Für Wiki.js wurde ein separater Datenbankbenutzer erstellt.
+
+Datenbank: wikidb Benutzer: wikiuser
+
+Der Benutzer besitzt ausschließlich Berechtigungen für die Datenbank wikidb.
+
+Das Datenbankpasswort wird über die lokale .env-Datei bereitgestellt und nicht in Git versioniert.
+
+Grafana
+Grafana verwendet ein eigenes Named Volume:
+
+grafana_data
+
+Dadurch bleiben Einstellungen, Benutzerkonten und Dashboards beim Neuerstellen des Containers erhalten.
+
+19. Starten der Umgebung
+Alle fünf Container werden mit folgendem Befehl gestartet:
+
+docker compose up -d
+Der Status kann überprüft werden mit:
+
+docker compose ps
+Die MariaDB muss den Status healthy erreichen.
+
+20. Zugriff auf die Anwendungen
+Anwendung	URL
+WordPress	http://localhost:8082
+phpMyAdmin	http://localhost:8081
+Wiki.js	http://localhost:8083
+Grafana	http://localhost:8084
+Die Webanwendungen sind ausschließlich über localhost erreichbar.
+
+21. Funktionstests
+Folgende Tests wurden durchgeführt:
+
+Test	Ergebnis
+Alle fünf Container starten	Erfolgreich
+MariaDB-Healthcheck	Healthy
+WordPress erreichbar	Erfolgreich
+phpMyAdmin-Anmeldung	Erfolgreich
+Wiki.js-Installation	Erfolgreich
+Wiki.js-Anmeldung	Erfolgreich
+Grafana-Anmeldung	Erfolgreich
+Container nach PC-Neustart gestartet	Erfolgreich
+Wiki.js-Logs überprüft	Keine erkennbaren kritischen Fehler
+Grafana-Logs überprüft	Keine erkennbaren kritischen Fehler
+Die Log-Prüfung erfolgte mit:
+
+docker compose logs --tail=30 wiki
+docker compose logs --tail=30 grafana
+22. Screenshots
+Wiki.js
+Wiki.js
+
+Grafana
+Grafana
+
+23. Aufgetretene Probleme
+Grafana-Image konnte nicht heruntergeladen werden
+Problem:
+
+Das ursprünglich vorgegebene Docker-Image grafana/grafana:10 konnte nicht heruntergeladen werden.
+
+Docker meldete:
+
+docker.io/grafana/grafana:10: not found
+
+Lösung:
+
+Der Image-Tag wurde auf eine konkrete Version geändert:
+
+grafana/grafana:10.4.19
+
+Anschließend konnte das Image erfolgreich heruntergeladen und der Container gestartet werden.
+
+Portkonflikte
+Da Port 8080 bereits durch einen bestehenden Pi-hole-Container belegt war, wurde WordPress weiterhin über Port 8082 betrieben.
+
+Für die neuen Anwendungen wurden folgende Ports verwendet:
+
+Wiki.js: 8083
+Grafana: 8084
+Dadurch konnten alle vier Webanwendungen gleichzeitig betrieben werden.
+
+24. Ergebnis
+Die bestehende WordPress-Docker-Umgebung wurde erfolgreich um Wiki.js und Grafana erweitert.
+
+Alle fünf Docker-Container laufen gleichzeitig.
+
+Die vier Webanwendungen sind über ihre jeweiligen localhost-Adressen erreichbar.
+
+Die bestehenden WordPress-Daten blieben erhalten.
+
+Die Erweiterung wurde auf dem Feature-Branch feature/wiki-grafana durchgeführt.
